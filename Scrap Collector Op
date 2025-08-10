@@ -1,0 +1,24 @@
+-- Auto Scrap Farmer Script
+local scrapItems = {"Scrap", "MetalScrap", "ElectronicScrap", "RareScrap"}
+
+local function farmScrap()
+    for _, itemName in pairs(scrapItems) do
+        for _, obj in pairs(workspace:GetDescendants()) do
+            if obj.Name == itemName and obj:IsA("Part") then
+                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = obj.CFrame
+                wait(0.2)
+                if obj:FindFirstChild("ProximityPrompt") then
+                    fireproximityprompt(obj.ProximityPrompt)
+                end
+                wait(0.3)
+            end
+        end
+    end
+end
+
+-- Run every 45 seconds
+spawn(function()
+    while wait(45) do
+        farmScrap()
+    end
+end)
